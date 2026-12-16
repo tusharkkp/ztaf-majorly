@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "chaiui": {
+      "computedHash": "628883f362f7f0e11b7ecbc17631e03095bec8e8a646661a785c94d067dbb51f",
+      "source": "ui.chaicode.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui.chaicode.com",
+      "wellKnownDigest": "sha256:0c0d09fc4973e0749b5fe766e3889df53ab2ea09a0130be4f37fc5ed44ae0d0d"
+    },
+    "chaiui-review": {
+      "computedHash": "a1fa71974741ff50ad93b4282752b6fb13a6da0f0353e7298b59df07708621ef",
+      "source": "ui.chaicode.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui.chaicode.com",
+      "wellKnownDigest": "sha256:e9ccb5a90d1b853560799347dd391373fbbe992acc9fee674bae525acb9816f7"
+    },
+    "masterji": {
+      "computedHash": "3ce60c2dcae94fcdb23156291b15354393a6e08347c0602ebae0007ac14b33b5",
+      "source": "ui.chaicode.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui.chaicode.com",
+      "wellKnownDigest": "sha256:50b4c2705427f933b1f7950e64606ee179beb8314fb397c1a72449cfb239dcd8"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ztaf-backend
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+  config:
+    import: "optional:file:../.env[.properties],optional:file:.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:ztaf}
+    username: ${POSTGRES_USER:ztaf}
+    password: ${POSTGRES_PASSWORD:ztaf_dev_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+ztaf:
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    sqs-queue-url: ${ZTAF_SQS_QUEUE_URL:}
+    sqs-poll-interval-ms: ${ZTAF_SQS_POLL_INTERVAL_MS:10000}
+    federation-issuer: ${ZTAF_FEDERATION_ISSUER:ztaf-zero-trust-broker}
+    federation-endpoint: ${ZTAF_FEDERATION_ENDPOINT:https://signin.aws.amazon.com/federation}
+    console-destination: ${ZTAF_CONSOLE_DESTINATION:https://console.aws.amazon.com/}
+    allowed-jit-role-prefix: ${ZTAF_ALLOWED_JIT_ROLE_PREFIX:ztaf-demo-}
+    least-privilege-boundary-arn: ${ZTAF_LEAST_PRIVILEGE_BOUNDARY_ARN:}
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+    openrouter:
+      api-key: ${OPENROUTER_API_KEY:}
+      embedding-model: ${OPENROUTER_EMBEDDING_MODEL:openai/text-embedding-3-small}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+  rag:
+    knowledge-base-dir: ${ZTAF_KNOWLEDGE_BASE_DIR:../knowledge-base}
+    embedding-dimensions: 1536
+  guardrails:
+    default-mode: ${ZTAF_DEFAULT_MODE:HITL_APPROVAL}
